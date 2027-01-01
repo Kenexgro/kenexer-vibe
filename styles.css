@@ -115,18 +115,51 @@ input {
   white-space: pre-wrap;
 }
 
-.history-command {
-  color: #55b3fb;
+.history-command,
+.history-pomoc,
+.history-parameter,
+.history-anuluj {
   margin: 12px 0;
 }
 
-.history-command::before {
+.history-command::before,
+.history-pomoc::before,
+.history-parameter::before,
+.history-anuluj::before {
   content: "> ";
   color: #d0d0d0;
 }
 
+.history-command {
+  color: #55b3fb;
+}
+
+.history-pomoc {
+  color: #9e5ec8;
+}
+
+.history-parameter {
+  color: #54b7c1;
+}
+
+.history-anuluj {
+  color: #c8a573;
+}
+
 .history-output {
   color: #f5f5f5;
+}
+
+.welcome-commands {
+  color: #55b3fb;
+}
+
+.welcome-parameters {
+  color: #54b7c1;
+}
+
+.welcome-help {
+  color: #9e5ec8;
 }
 
 .command-form {

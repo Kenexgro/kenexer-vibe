@@ -148,7 +148,17 @@ form.addEventListener("submit", (event) => {
   const normalizedCommand = command.toLowerCase();
   if (!command) return;
 
-  addHistoryEntry(command, "command");
+  const isAwaitingParameter =
+    pendingColorCommand !== null || isAwaitingPenWidth || pendingDrawingCommand !== null;
+
+  let entryType = "command";
+  if (isAwaitingParameter) {
+    entryType = normalizedCommand === "anuluj" ? "anuluj" : "parameter";
+  } else if (normalizedCommand === "pomoc") {
+    entryType = "pomoc";
+  }
+
+  addHistoryEntry(command, entryType);
 
   if (pendingColorCommand) {
     const colorCommand = colorCommands[pendingColorCommand];
@@ -473,18 +483,20 @@ scrollbarThumb.addEventListener("lostpointercapture", () => {
   scrollDrag = null;
 });
 
-addHistoryEntry(
-  `Witaj w Kenexer Vibe!
+const welcomeEntry = document.createElement("p");
+welcomeEntry.className = "history-entry history-output";
+welcomeEntry.innerHTML = `Witaj w Kenexer Vibe!
 
-Program dzieli się na dwie kolumny. Z lewej strony wpisujesz komendy oraz ustawiasz parametry. Z prawej strony jest płótno, na którym pojawiają się kształty dodane przez Ciebie.
+Program dzieli się na dwie kolumny. Z lewej strony wpisujesz <span class="welcome-commands">komendy</span> oraz ustawiasz <span class="welcome-parameters">parametry</span>. Z prawej strony jest płótno, na którym pojawiają się kształty dodane przez Ciebie.
 
 Położenie rysowanych obiektów określasz za pomocą współrzędnych X i Y, gdzie punkt (0,0) znajduje się w lewym-górnym rogu płótna.
 
-Wpisz "pomoc" i naciśnij Enter, aby wyświetlić listę dostępnych komend.
+Wpisz "<span class="welcome-help">pomoc</span>" i naciśnij Enter, aby wyświetlić listę dostępnych komend.
 
-Miłej zabawy!`,
-  "output",
-);
+Miłej zabawy!`;
+history.append(welcomeEntry);
+history.scrollTop = history.scrollHeight;
+updateScrollbar();
 
 canvasPanel.style.backgroundColor = backgroundColor;
 updateScrollbar();
