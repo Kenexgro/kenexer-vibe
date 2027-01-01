@@ -31,6 +31,13 @@ const rectangleCoordinatePrompts = [
   "Podaj współrzędną Y przeciwległego rogu prostokąta",
 ];
 
+const ellipseCoordinatePrompts = [
+  "Podaj współrzędną X środka elipsy",
+  "Podaj współrzędną Y środka elipsy",
+  "Podaj promień X elipsy",
+  "Podaj promień Y elipsy",
+];
+
 const colorCommands = {
   "11": {
     label: "tła",
@@ -194,17 +201,24 @@ form.addEventListener("submit", (event) => {
       );
     }
   } else if (pendingDrawingCommand) {
-    const isRectangle = pendingDrawingCommand.type === "rectangle";
-    const coordinatePrompts = isRectangle
+    const shapeType = pendingDrawingCommand.type;
+    const coordinatePrompts = shapeType === "rectangle"
       ? rectangleCoordinatePrompts
-      : lineCoordinatePrompts;
+      : shapeType === "ellipse"
+        ? ellipseCoordinatePrompts
+        : lineCoordinatePrompts;
 
     if (normalizedCommand === "anuluj") {
       pendingDrawingCommand = null;
       input.placeholder = "Wpisz komendę";
       inputLabel.textContent = "Wpisz komendę";
+      const shapeName = shapeType === "rectangle"
+        ? "prostokąta"
+        : shapeType === "ellipse"
+          ? "elipsy"
+          : "linii";
       addHistoryEntry(
-        `Anulowano rysowanie ${isRectangle ? "prostokąta" : "linii"}.`,
+        `Anulowano rysowanie ${shapeName}.`,
         "output",
       );
     } else {
@@ -230,10 +244,22 @@ form.addEventListener("submit", (event) => {
         context.lineWidth = penWidth;
         context.beginPath();
 
-        if (isRectangle) {
+        if (shapeType === "rectangle") {
           context.fillStyle = brushColor;
           context.strokeStyle = penColor;
           context.rect(startX, startY, endX - startX, endY - startY);
+          if (pendingDrawingCommand.fill) {
+            context.fill();
+          }
+          context.stroke();
+        } else if (shapeType === "ellipse") {
+          const centerX = startX;
+          const centerY = startY;
+          const radiusX = Math.abs(endX);
+          const radiusY = Math.abs(endY);
+          context.fillStyle = brushColor;
+          context.strokeStyle = penColor;
+          context.ellipse(centerX, centerY, radiusX, radiusY, 0, 0, 2 * Math.PI);
           if (pendingDrawingCommand.fill) {
             context.fill();
           }
@@ -250,12 +276,22 @@ form.addEventListener("submit", (event) => {
         pendingDrawingCommand = null;
         input.placeholder = "Wpisz komendę";
         inputLabel.textContent = "Wpisz komendę";
-        addHistoryEntry(
-          isRectangle
-            ? `Narysowano prostokąt od (${startX}, ${startY}) do (${endX}, ${endY}).`
-            : `Narysowano linię z (${startX}, ${startY}) do (${endX}, ${endY}).`,
-          "output",
-        );
+        if (shapeType === "rectangle") {
+          addHistoryEntry(
+            `Narysowano prostokąt od (${startX}, ${startY}) do (${endX}, ${endY}).`,
+            "output",
+          );
+        } else if (shapeType === "ellipse") {
+          addHistoryEntry(
+            `Narysowano elipsę o środku (${startX}, ${startY}) i promieniach (${Math.abs(endX)}, ${Math.abs(endY)}).`,
+            "output",
+          );
+        } else {
+          addHistoryEntry(
+            `Narysowano linię z (${startX}, ${startY}) do (${endX}, ${endY}).`,
+            "output",
+          );
+        }
       } else {
         const prompt = coordinatePrompts[pendingDrawingCommand.promptIndex];
         addHistoryEntry(prompt, "output");
@@ -275,7 +311,9 @@ form.addEventListener("submit", (event) => {
 KSZTAŁTY
 21 - narysuj linię prostą
 220 - narysuj prostokąt bez wypełnienia
-221 - narysuj prostokąt z wypełnieniem`,
+221 - narysuj prostokąt z wypełnieniem
+230 - narysuj elipsę bez wypełnienia
+231 - narysuj elipsę z wypełnieniem`,
       "output",
     );
   } else if (normalizedCommand === "autor" || normalizedCommand === "autorzy") {
@@ -302,15 +340,21 @@ KSZTAŁTY
     );
     input.placeholder = "Podaj grubość w px";
     inputLabel.textContent = "Podaj nową grubość pisaka (px)";
-  } else if (command === "21" || command === "220" || command === "221") {
-    const isRectangle = command === "220" || command === "221";
-    const coordinatePrompts = isRectangle
+  } else if (command === "21" || command === "220" || command === "221" || command === "230" || command === "231") {
+    const shapeType = command === "220" || command === "221"
+      ? "rectangle"
+      : command === "230" || command === "231"
+        ? "ellipse"
+        : "line";
+    const coordinatePrompts = shapeType === "rectangle"
       ? rectangleCoordinatePrompts
-      : lineCoordinatePrompts;
+      : shapeType === "ellipse"
+        ? ellipseCoordinatePrompts
+        : lineCoordinatePrompts;
 
     pendingDrawingCommand = {
-      type: isRectangle ? "rectangle" : "line",
-      fill: command === "221",
+      type: shapeType,
+      fill: command === "221" || command === "231",
       coordinates: [],
       promptIndex: 0,
     };
