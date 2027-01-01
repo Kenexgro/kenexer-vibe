@@ -502,6 +502,8 @@ Położenie rysowanych obiektów określasz za pomocą współrzędnych X i Y, g
 
 Wpisz "<span class="welcome-help">pomoc</span>" i naciśnij Enter, aby wyświetlić listę dostępnych komend.
 
+Jeśli na etapie wpisywania parametrów rozmyślisz się z wykonywania komendy, wpisz "<span class="welcome-anuluj">anuluj</span>", żeby się wycofać.
+
 Miłej zabawy!`;
 history.append(welcomeEntry);
 history.scrollTop = history.scrollHeight;
