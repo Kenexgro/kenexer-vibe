@@ -13,9 +13,11 @@ Pierwsza wersja aplikacji była vibe kodowana lokalnie na moim komputerze za pom
 
 ## Sposób użycia
 
-Program dzieli się na dwie kolumny. Z lewej strony użytkownik wpisuje komendy oraz wprowadza wartości zmiennych. Z prawej strony jest płótno, na którym pojawiają się kształty dodane przez użytkownika.
+Program dzieli się na dwie kolumny. Z lewej strony wpisujesz komendy oraz ustawiasz parametry. Z prawej strony jest płótno, na którym pojawiają się kształty dodane przez Ciebie.
 
-Położenie rysowanych obiektów użytkownik określa za pomocą współrzędnych X i Y, gdzie punkt (0,0) znajduje się w lewym-górnym rogu płótna.
+Położenie rysowanych obiektów określasz za pomocą współrzędnych X i Y, gdzie punkt (0,0) znajduje się w lewym-górnym rogu płótna.
+
+Wpisz "pomoc" i naciśnij Enter, aby wyświetlić listę dostępnych komend.
 
 ## Dostępne komendy
 
