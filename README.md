@@ -26,7 +26,7 @@ Interakcja z aplikacją dzieli się na **komendy** oraz **parametry**. Najpierw 
 - **Parametry** — kolor `#57b961` (zielony), np. współrzędne, kolory hex, grubość pisaka.
 - **`anuluj`** (wpisane w celu przerwania operacji, niezależnie od wielkości liter) — kolor `#c8a573` (beżowy).
 
-### INNE:
+### SŁOWNE KOMENDY:
 
 #### pomoc - wyświetl pomoc
 
