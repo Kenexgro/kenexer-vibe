@@ -19,6 +19,13 @@ Położenie rysowanych obiektów użytkownik określa za pomocą współrzędnyc
 
 ## Dostępne komendy
 
+Interakcja z aplikacją dzieli się na **komendy** oraz **parametry**. Najpierw wpisujesz komendę (np. `21` lub `autorzy`), a aplikacja może poprosić o podanie parametrów (np. współrzędnych, koloru hex czy grubości pisaka). W historii poleceń komendy i parametry są wizualnie rozróżniane kolorami:
+
+- **Komendy** — kolor `#55b3fb` (niebieski), np. `21`, `autorzy`.
+- **`pomoc`** (niezależnie od wielkości liter) — kolor `#9e5ec8` (fioletowy).
+- **Parametry** — kolor `#57b961` (zielony), np. współrzędne, kolory hex, grubość pisaka.
+- **`anuluj`** (wpisane w celu przerwania operacji, niezależnie od wielkości liter) — kolor `#c8a573` (beżowy).
+
 ### INNE:
 
 #### pomoc - wyświetl pomoc
