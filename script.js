@@ -308,7 +308,7 @@ form.addEventListener("submit", (event) => {
 13 - zmień kolor pisaka
 14 - zmień grubość pisaka
 
-KSZTAŁTY
+KSZTAŁTY:
 21 - narysuj linię prostą
 220 - narysuj prostokąt bez wypełnienia
 221 - narysuj prostokąt z wypełnieniem
