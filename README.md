@@ -58,7 +58,7 @@ Prosi o podanie nowego koloru pisaka i zapisuje go w zmiennej `penColor`. Obsłu
 
 Prosi o podanie nowej grubości pisaka w pikselach i zapisuje ją w zmiennej `penWidth`. Akceptuje liczby całkowite i ułamkowe, zarówno z przecinkiem (`1,5`), jak i z kropką (`1.5`). Grubość musi być dodatnia. W trybie oczekiwania na wartość wpisz `anuluj`, aby przerwać zmianę.
 
-### KSZTAŁTY
+### KSZTAŁTY:
 
 #### 21 - narysuj linię prostą
 
