@@ -162,6 +162,10 @@ input {
   color: #9e5ec8;
 }
 
+.welcome-anuluj {
+  color: #c8a573;
+}
+
 .input-area {
   display: flex;
   flex: none;
