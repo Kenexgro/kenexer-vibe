@@ -2,17 +2,19 @@
 
 Program uruchamiany z poziomu przeglądarki, który służy do rysowania za pomocą wpisywanych komend.
 
-Jest to vibe codowany remake aplikacji Kenexer, którą wiele lat temu napisałem w Microsoft Small Basic. 
+Jest to vibe kodowany remake aplikacji Kenexer, którą wiele lat temu napisałem w Microsoft Small Basic. 
+
+<img width="1366" height="1205" alt="Kenexer Vibe" src="https://github.com/user-attachments/assets/72b0d80a-3058-4f46-bb9b-84d7f9e37dc5" />
+
+## Proces twórczy
+Aplikacja była vibe kodowana lokalnie na moim komputerze za pomocą programu LM Studio Bionic oraz modelu Mistral 5 Nano. 
 
 ## Sposób użycia
 Program dzieli się na dwie kolumny. Z lewej strony użytkownik wpisuje komendy oraz wprowadza wartości zmiennych. Z prawej strony jest płótno, na którym pojawiają się kształty dodane przez użytkownika. 
 
 Położenie rysowanych obiektów użytkownik określa za pomocą współrzędnych X i Y, gdzie punkt (0,0) znajduje się w lewym-górnym rogu płótna. 
 
-<img width="1366" height="1205" alt="Kenexer Vibe" src="https://github.com/user-attachments/assets/72b0d80a-3058-4f46-bb9b-84d7f9e37dc5" />
-
 ## Dostępne komendy
-
 ### INNE:
 #### pomoc - wyświetla pomoc
 Wyświetla listę komend dotyczących ustawień i kształtów. Wielkość liter nie ma znaczenia, więc działają też wpisy `Pomoc` i `POMOC`.
