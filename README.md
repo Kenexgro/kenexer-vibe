@@ -40,7 +40,7 @@ Wyświetla listę autorów. Wielkość liter nie ma znaczenia. Można też wpisa
 
 #### 10 - wyświetl aktualne wartości parametrów dla komend z jedynką z przodu
 
-Wyświetla ustawione parametry dla komend z jedynką z przodu: kolor tła, kolor pędzla, kolor pisaka oraz grubość pisaka w pikselach.
+Pozwala sprawdzić aktualne: kolor tła, kolor pędzla, kolor pisaka oraz grubość pisaka w pikselach.
 
 #### 11 - zmień kolor tła płótna
 
