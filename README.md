@@ -13,18 +13,37 @@ Położenie obiektów określa się za pomocą współrzędnych X i Y, gdzie pun
 
 ## Dostępne komendy
 
-INNE:
-- pomoc - wyświetla pomoc
-- autorzy - wyświetla autorów programu
+### INNE:
+#### pomoc - wyświetla pomoc
+Wyświetla listę komend dotyczących ustawień i kształtów. Wielkość liter nie ma znaczenia, więc działają też wpisy `Pomoc` i `POMOC`.
 
-USTAWIENIA:
-- 10 - wyświetl aktualne wartości zmiennych
-- 11 - zmień kolor tła płótna
-- 12 - zmień kolor pędzla
-- 13 - zmień kolor pisaka
-- 14 - zmień grubość pisaka
+#### autorzy - wyświetla autorów programu
+Wyświetla listę autorów. Wielkość liter nie ma znaczenia.
 
-KSZTAŁTY
-- 21 - narysuj linię prostą
-- 220 - narysuj prostokąt bez wypełnienia
-- 221 - narysuj prostokąt z wypełnieniem
+### USTAWIENIA:
+#### 10 - wyświetl aktualne wartości zmiennych
+Wyświetla ustawione zmienne: kolor tła, kolor pędzla, kolor pisaka oraz grubość pisaka w pikselach.
+
+#### 11 - zmień kolor tła płótna
+Prosi o podanie nowego koloru tła płótna. Można wpisać kolor z znakiem `#` (np. `#1510c7`) albo bez niego (np. `1510c7`). Obsługiwane są zapisy hex: 3-, 4-, 6- i 8-cyfrowe. W trybie oczekiwania na kolor wpisz `anuluj`, aby przerwać zmianę — tło pozostaje bez zmian. Wielkość liter nie ma znaczenia, więc działają też wpisy `Anuluj` i `ANULUJ`. Informacja o możliwości anulowania jest wyświetlana po komendzie `11` oraz po podaniu nieprawidłowego koloru.
+
+#### 12 - zmień kolor pędzla
+Prosi o podanie nowego koloru pędzla i zapisuje go w zmiennej `brushColor`. Obsługuje te same zapisy hex oraz anulowanie wpisem `anuluj` jak komenda `11`.
+
+#### 13 - zmień kolor pisaka
+Prosi o podanie nowego koloru pisaka i zapisuje go w zmiennej `penColor`. Obsługuje te same zapisy hex oraz anulowanie wpisem `anuluj` jak komenda `11`.
+
+#### 14 - zmień grubość pisaka
+Prosi o podanie nowej grubości pisaka w pikselach i zapisuje ją w zmiennej `penWidth`. Akceptuje liczby całkowite i ułamkowe, zarówno z przecinkiem (`1,5`), jak i z kropką (`1.5`). Grubość musi być dodatnia. W trybie oczekiwania na wartość wpisz `anuluj`, aby przerwać zmianę.
+
+Po poprawnym zatwierdzeniu koloru komendy `11`, `12` i `13` wyświetlają komunikat potwierdzający zmianę wraz z użytą wartością HEX. Komenda `14` wyświetla komunikat z nową grubością w pikselach.
+
+### KSZTAŁTY
+#### 21 - narysuj linię prostą
+Prosi kolejno o współrzędne X i Y początku oraz X i Y końca linii, a następnie rysuje linię prostą na płótnie. Współrzędne mogą być ujemne; akceptowane są liczby całkowite i ułamkowe z przecinkiem lub kropką. Linia używa aktualnego koloru pisaka (`penColor`) i aktualnej grubości pisaka (`penWidth`). Podczas podawania dowolnej współrzędnej można wpisać `anuluj`, `Anuluj` lub `ANULUJ`, aby przerwać rysowanie linii i wrócić do oczekiwania na nową komendę. Informacja o możliwości anulowania jest wyświetlana po komendzie `21` oraz po podaniu nieprawidłowej współrzędnej.
+
+#### 220 - narysuj prostokąt bez wypełnienia
+Prosi kolejno o współrzędne X i Y pierwszego rogu oraz X i Y przeciwległego rogu, a następnie rysuje prostokąt z obwódką (`Stroke`) bez wypełnienia (`Fill`), czyli pusty w środku. Obwódka używa aktualnego koloru pisaka (`penColor`) i aktualnej grubości pisaka (`penWidth`). Obsługuje te same formaty współrzędnych i anulowanie wpisem `anuluj` co komenda `21`.
+
+#### 221 - narysuj prostokąt z wypełnieniem
+Prosi kolejno o współrzędne X i Y pierwszego rogu oraz X i Y przeciwległego rogu, a następnie rysuje prostokąt. Wypełnienie (`Fill`) używa aktualnego koloru pędzla (`brushColor`), obwódka (`Stroke`) aktualnego koloru pisaka (`penColor`), a grubość obwódki aktualnej grubości pisaka (`penWidth`). Obsługuje te same formaty współrzędnych i anulowanie wpisem `anuluj` co komenda `21`.
