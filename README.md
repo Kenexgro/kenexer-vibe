@@ -37,6 +37,7 @@ Wyświetla listę komend dotyczących ustawień i kształtów. Wielkość liter 
 Wyświetla listę autorów. Wielkość liter nie ma znaczenia. Można też wpisać `autor`.
 
 ### USTAWIENIA:
+Po poprawnym zatwierdzeniu koloru komendy `11`, `12` i `13` wyświetlają komunikat potwierdzający zmianę wraz z użytą wartością HEX. Komenda `14` wyświetla komunikat z nową grubością w pikselach.
 
 #### 10 - wyświetl aktualne wartości parametrów 1x
 
@@ -57,8 +58,6 @@ Prosi o podanie nowego koloru pisaka i zapisuje go w zmiennej `penColor`. Obsłu
 #### 14 - zmień grubość pisaka
 
 Prosi o podanie nowej grubości pisaka w pikselach i zapisuje ją w zmiennej `penWidth`. Akceptuje liczby całkowite i ułamkowe, zarówno z przecinkiem (`1,5`), jak i z kropką (`1.5`). Grubość musi być dodatnia. W trybie oczekiwania na wartość wpisz `anuluj`, aby przerwać zmianę.
-
-Po poprawnym zatwierdzeniu koloru komendy `11`, `12` i `13` wyświetlają komunikat potwierdzający zmianę wraz z użytą wartością HEX. Komenda `14` wyświetla komunikat z nową grubością w pikselach.
 
 ### KSZTAŁTY
 
