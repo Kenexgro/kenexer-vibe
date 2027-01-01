@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1c1c1c" />
+    <title>Kenexer Vibe</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="terminal" aria-label="Terminal Kenexer Vibe">
+        <div class="history-container">
+          <div
+            id="terminal-history"
+            class="terminal-history"
+            aria-label="Historia komend"
+            aria-live="polite"
+            tabindex="0"
+          ></div>
+          <div id="history-scrollbar" class="history-scrollbar" aria-hidden="true">
+            <div id="history-scrollbar-thumb" class="history-scrollbar-thumb"></div>
+          </div>
+        </div>
+
+        <form id="command-form" class="command-form" autocomplete="off">
+          <label class="sr-only" for="command-input">Wpisz komendę</label>
+          <span class="prompt" aria-hidden="true">&gt;</span>
+          <input
+            id="command-input"
+            name="command"
+            type="text"
+            placeholder="Wpisz komendę"
+            autocapitalize="off"
+            autocomplete="off"
+            spellcheck="false"
+            autofocus
+          />
+        </form>
+      </section>
+
+      <section class="canvas-panel" aria-label="Obszar rysowania">
+        <canvas id="drawing-canvas">Twoja przeglądarka nie obsługuje elementu canvas.</canvas>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
