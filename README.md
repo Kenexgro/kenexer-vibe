@@ -6,7 +6,7 @@ Jest to vibe kodowany remake aplikacji Kenexer, którą wiele lat temu napisałe
 
 **Proces twórczy**
 
-Aplikacja była vibe kodowana lokalnie na moim komputerze za pomocą programu LM Studio Bionic oraz modelu Mistral 5 Nano.
+Pierwsza wersja aplikacji była vibe kodowana lokalnie na moim komputerze za pomocą programu LM Studio Bionic oraz modelu Mistral 5 Nano. Proces ten był jednak dość uciążliwy z powodu ograniczonego kontekstu - już przy 15K pojawiały się problemy. Późniejsze zmiany były robione przez oficjalną stronę Mistrala. 
 
 **Sposób użycia**
 
