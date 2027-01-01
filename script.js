@@ -346,7 +346,7 @@ form.addEventListener("submit", (event) => {
   } else if (normalizedCommand === "pomoc") {
     addHistoryEntry(
       `USTAWIENIA:
-10 - wyświetl aktualne wartości zmiennych
+10 - pokaż aktualne: kolor tła, kolor pędzla, kolor pisaka oraz grubość pisaka w pikselach
 11 - zmień kolor tła płótna
 12 - zmień kolor pędzla
 13 - zmień kolor pisaka
