@@ -38,9 +38,9 @@ Wyświetla listę autorów. Wielkość liter nie ma znaczenia. Można też wpisa
 
 ### USTAWIENIA:
 
-#### 10 - wyświetl aktualne wartości zmiennych
+#### 10 - wyświetl aktualne wartości parametrów 1x
 
-Wyświetla ustawione zmienne: kolor tła, kolor pędzla, kolor pisaka oraz grubość pisaka w pikselach.
+Wyświetla ustawione parametry dla komend z jedynką z przodu: kolor tła, kolor pędzla, kolor pisaka oraz grubość pisaka w pikselach.
 
 #### 11 - zmień kolor tła płótna
 
