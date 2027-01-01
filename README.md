@@ -9,7 +9,7 @@ Aby się pobawić, wystarczy wejść na stronę https://kenexgro.github.io/kenex
 
 ## Proces tworzenia programu
 
-Pierwsza wersja aplikacji była vibe kodowana lokalnie na moim komputerze za pomocą programu LM Studio Bionic oraz modelu Mistral 5 Nano. Proces ten był jednak dość uciążliwy z powodu ograniczonego kontekstu - już przy 15K pojawiały się problemy. Późniejsze zmiany były robione przez oficjalną stronę Mistrala. 
+Pierwsza wersja Kenexer Vibe była vibe kodowana lokalnie na moim komputerze za pomocą programu LM Studio Bionic oraz modelu Mistral 5 Nano. Proces ten był jednak dość uciążliwy z powodu ograniczonego kontekstu - już przy 15K pojawiały się problemy. Późniejsze zmiany były robione przez oficjalną stronę Mistrala. 
 
 ## Sposób użycia
 
