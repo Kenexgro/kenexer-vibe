@@ -37,7 +37,6 @@ Wyświetla listę komend dotyczących ustawień i kształtów. Wielkość liter 
 Wyświetla listę autorów. Wielkość liter nie ma znaczenia. Można też wpisać `autor`.
 
 ### USTAWIENIA:
-Po poprawnym zatwierdzeniu koloru komendy `11`, `12` i `13` wyświetlają komunikat potwierdzający zmianę wraz z użytą wartością HEX. Komenda `14` wyświetla komunikat z nową grubością w pikselach.
 
 #### 10 - wyświetl aktualne wartości parametrów 1x
 
