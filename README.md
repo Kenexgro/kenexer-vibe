@@ -71,3 +71,11 @@ Prosi kolejno o współrzędne X i Y środka elipsy oraz promień X i promień Y
 #### 231 - narysuj elipsę z wypełnieniem
 
 Prosi kolejno o współrzędne X i Y środka elipsy oraz promień X i promień Y, a następnie rysuje elipsę. Wypełnienie (`Fill`) używa aktualnego koloru pędzla (`brushColor`), obwódka (`Stroke`) aktualnego koloru pisaka (`penColor`), a grubość obwódki aktualnej grubości pisaka (`penWidth`). Obsługuje te same formaty współrzędnych i anulowanie wpisem `anuluj` co komenda `21`.
+
+#### 240 - narysuj trójkąt bez wypełnienia
+
+Prosi kolejno o współrzędne X i Y trzech wierzchołków trójkąta, a następnie rysuje trójkąt z obwódką (`Stroke`) bez wypełnienia (`Fill`), czyli pusty w środku. Obwódka używa aktualnego koloru pisaka (`penColor`) i aktualnej grubości pisaka (`penWidth`). Obsługuje te same formaty współrzędnych i anulowanie wpisem `anuluj` co komenda `21`.
+
+#### 241 - narysuj trójkąt z wypełnieniem
+
+Prosi kolejno o współrzędne X i Y trzech wierzchołków trójkąta, a następnie rysuje trójkąt. Wypełnienie (`Fill`) używa aktualnego koloru pędzla (`brushColor`), obwódka (`Stroke`) aktualnego koloru pisaka (`penColor`), a grubość obwódki aktualnej grubości pisaka (`penWidth`). Obsługuje te same formaty współrzędnych i anulowanie wpisem `anuluj` co komenda `21`.
