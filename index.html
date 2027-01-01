@@ -23,20 +23,23 @@
           </div>
         </div>
 
-        <form id="command-form" class="command-form" autocomplete="off">
-          <label class="sr-only" for="command-input">Wpisz komendę</label>
-          <span class="prompt" aria-hidden="true">&gt;</span>
-          <input
-            id="command-input"
-            name="command"
-            type="text"
-            placeholder="Wpisz komendę"
-            autocapitalize="off"
-            autocomplete="off"
-            spellcheck="false"
-            autofocus
-          />
-        </form>
+        <div class="input-area">
+          <form id="command-form" class="command-form" autocomplete="off">
+            <label class="sr-only" for="command-input">Wpisz komendę</label>
+            <span class="prompt" aria-hidden="true">&gt;</span>
+            <input
+              id="command-input"
+              name="command"
+              type="text"
+              placeholder="Wpisz komendę"
+              autocapitalize="off"
+              autocomplete="off"
+              spellcheck="false"
+              autofocus
+            />
+          </form>
+          <div id="command-hint" class="command-hint"></div>
+        </div>
       </section>
 
       <section class="canvas-panel" aria-label="Obszar rysowania">
