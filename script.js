@@ -480,7 +480,7 @@ Program dzieli się na dwie kolumny. Z lewej strony wpisujesz komendy oraz ustaw
 
 Położenie rysowanych obiektów określasz za pomocą współrzędnych X i Y, gdzie punkt (0,0) znajduje się w lewym-górnym rogu płótna.
 
-Wpisz "pomoc", aby wyświetlić listę dostępnych komend.
+Wpisz "pomoc" i naciśnij Enter, aby wyświetlić listę dostępnych komend.
 
 Miłej zabawy!`,
   "output",
