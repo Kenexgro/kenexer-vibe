@@ -4,6 +4,9 @@ Program uruchamiany z poziomu przeglądarki, który służy do rysowania za pomo
 
 Jest to vibe kodowany remake aplikacji Kenexer, którą wiele lat temu napisałem w Microsoft Small Basic.
 
+## Uruchamianie
+Aby się pobawić, wystarczy wejść na stronę https://kenexgro.github.io/kenexer-vibe/
+
 ## Proces twórczy
 
 Pierwsza wersja aplikacji była vibe kodowana lokalnie na moim komputerze za pomocą programu LM Studio Bionic oraz modelu Mistral 5 Nano. Proces ten był jednak dość uciążliwy z powodu ograniczonego kontekstu - już przy 15K pojawiały się problemy. Późniejsze zmiany były robione przez oficjalną stronę Mistrala. 
