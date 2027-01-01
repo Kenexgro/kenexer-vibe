@@ -1,73 +1,73 @@
-**Kenexer Vibe**
+# Kenexer Vibe
 
 Program uruchamiany z poziomu przeglądarki, który służy do rysowania za pomocą wpisywanych komend.
 
 Jest to vibe kodowany remake aplikacji Kenexer, którą wiele lat temu napisałem w Microsoft Small Basic.
 
-**Proces twórczy**
+## Proces twórczy
 
 Pierwsza wersja aplikacji była vibe kodowana lokalnie na moim komputerze za pomocą programu LM Studio Bionic oraz modelu Mistral 5 Nano. Proces ten był jednak dość uciążliwy z powodu ograniczonego kontekstu - już przy 15K pojawiały się problemy. Późniejsze zmiany były robione przez oficjalną stronę Mistrala. 
 
-**Sposób użycia**
+## Sposób użycia
 
 Program dzieli się na dwie kolumny. Z lewej strony użytkownik wpisuje komendy oraz wprowadza wartości zmiennych. Z prawej strony jest płótno, na którym pojawiają się kształty dodane przez użytkownika.
 
 Położenie rysowanych obiektów użytkownik określa za pomocą współrzędnych X i Y, gdzie punkt (0,0) znajduje się w lewym-górnym rogu płótna.
 
-**Dostępne komendy**
+## Dostępne komendy
 
-**INNE:**
+### INNE:
 
-***pomoc - wyświetl pomoc***
+#### pomoc - wyświetl pomoc
 
 Wyświetla listę komend dotyczących ustawień i kształtów. Wielkość liter nie ma znaczenia, więc działają też wpisy `Pomoc` i `POMOC`.
 
-***autorzy - wyświetl autorów programu***
+#### autorzy - wyświetl autorów programu
 
 Wyświetla listę autorów. Wielkość liter nie ma znaczenia. Można też wpisać `autor`.
 
-**USTAWIENIA:**
+### USTAWIENIA:
 
-***10 - wyświetl aktualne wartości zmiennych***
+#### 10 - wyświetl aktualne wartości zmiennych
 
 Wyświetla ustawione zmienne: kolor tła, kolor pędzla, kolor pisaka oraz grubość pisaka w pikselach.
 
-***11 - zmień kolor tła płótna***
+#### 11 - zmień kolor tła płótna
 
 Prosi o podanie nowego koloru tła płótna. Można wpisać kolor z znakiem `#` (np. `#1510c7`) albo bez niego (np. `1510c7`). Obsługiwane są zapisy hex: 3-, 4-, 6- i 8-cyfrowe. W trybie oczekiwania na kolor wpisz `anuluj`, aby przerwać zmianę — tło pozostaje bez zmian. Wielkość liter nie ma znaczenia, więc działają też wpisy `Anuluj` i `ANULUJ`. Informacja o możliwości anulowania jest wyświetlana po komendzie `11` oraz po podaniu nieprawidłowego koloru.
 
-***12 - zmień kolor pędzla***
+#### 12 - zmień kolor pędzla
 
 Prosi o podanie nowego koloru pędzla i zapisuje go w zmiennej `brushColor`. Obsługuje te same zapisy hex oraz anulowanie wpisem `anuluj` jak komenda `11`.
 
-***13 - zmień kolor pisaka***
+#### 13 - zmień kolor pisaka
 
 Prosi o podanie nowego koloru pisaka i zapisuje go w zmiennej `penColor`. Obsługuje te same zapisy hex oraz anulowanie wpisem `anuluj` jak komenda `11`.
 
-***14 - zmień grubość pisaka***
+#### 14 - zmień grubość pisaka
 
 Prosi o podanie nowej grubości pisaka w pikselach i zapisuje ją w zmiennej `penWidth`. Akceptuje liczby całkowite i ułamkowe, zarówno z przecinkiem (`1,5`), jak i z kropką (`1.5`). Grubość musi być dodatnia. W trybie oczekiwania na wartość wpisz `anuluj`, aby przerwać zmianę.
 
 Po poprawnym zatwierdzeniu koloru komendy `11`, `12` i `13` wyświetlają komunikat potwierdzający zmianę wraz z użytą wartością HEX. Komenda `14` wyświetla komunikat z nową grubością w pikselach.
 
-**KSZTAŁTY**
+### KSZTAŁTY
 
-***21 - narysuj linię prostą***
+#### 21 - narysuj linię prostą
 
 Prosi kolejno o współrzędne X i Y początku oraz X i Y końca linii, a następnie rysuje linię prostą na płótnie. Współrzędne mogą być ujemne; akceptowane są liczby całkowite i ułamkowe z przecinkiem lub kropką. Linia używa aktualnego koloru pisaka (`penColor`) i aktualnej grubości pisaka (`penWidth`). Podczas podawania dowolnej współrzędnej można wpisać `anuluj`, `Anuluj` lub `ANULUJ`, aby przerwać rysowanie linii i wrócić do oczekiwania na nową komendę. Informacja o możliwości anulowania jest wyświetlana po komendzie `21` oraz po podaniu nieprawidłowej współrzędnej.
 
-***220 - narysuj prostokąt bez wypełnienia***
+#### 220 - narysuj prostokąt bez wypełnienia
 
 Prosi kolejno o współrzędne X i Y pierwszego rogu oraz X i Y przeciwległego rogu, a następnie rysuje prostokąt z obwódką (`Stroke`) bez wypełnienia (`Fill`), czyli pusty w środku. Obwódka używa aktualnego koloru pisaka (`penColor`) i aktualnej grubości pisaka (`penWidth`). Obsługuje te same formaty współrzędnych i anulowanie wpisem `anuluj` co komenda `21`.
 
-***221 - narysuj prostokąt z wypełnieniem***
+#### 221 - narysuj prostokąt z wypełnieniem
 
 Prosi kolejno o współrzędne X i Y pierwszego rogu oraz X i Y przeciwległego rogu, a następnie rysuje prostokąt. Wypełnienie (`Fill`) używa aktualnego koloru pędzla (`brushColor`), obwódka (`Stroke`) aktualnego koloru pisaka (`penColor`), a grubość obwódki aktualnej grubości pisaka (`penWidth`). Obsługuje te same formaty współrzędnych i anulowanie wpisem `anuluj` co komenda `21`.
 
-***230 - narysuj elipsę bez wypełnienia***
+#### 230 - narysuj elipsę bez wypełnienia
 
 Prosi kolejno o współrzędne X i Y środka elipsy oraz promień X i promień Y, a następnie rysuje elipsę z obwódką (`Stroke`) bez wypełnienia (`Fill`), czyli pustą w środku. Obwódka używa aktualnego koloru pisaka (`penColor`) i aktualnej grubości pisaka (`penWidth`). Obsługuje te same formaty współrzędnych i anulowanie wpisem `anuluj` co komenda `21`.
 
-***231 - narysuj elipsę z wypełnieniem***
+#### 231 - narysuj elipsę z wypełnieniem
 
 Prosi kolejno o współrzędne X i Y środka elipsy oraz promień X i promień Y, a następnie rysuje elipsę. Wypełnienie (`Fill`) używa aktualnego koloru pędzla (`brushColor`), obwódka (`Stroke`) aktualnego koloru pisaka (`penColor`), a grubość obwódki aktualnej grubości pisaka (`penWidth`). Obsługuje te same formaty współrzędnych i anulowanie wpisem `anuluj` co komenda `21`.
