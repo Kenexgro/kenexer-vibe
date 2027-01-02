@@ -489,7 +489,7 @@ welcomeEntry.innerHTML = `Witaj w Kenexer Vibe!
 
 Aplikacja dzieli się na dwie kolumny. Z lewej strony wpisujesz polecenia, zaś z prawej strony znajduje się płótno, na którym będziesz rozwijać swoje dzieło.
 
-Interakcja z aplikacją dzieli się na <span class="welcome-commands">komendy</span> oraz <span class="welcome-parameters">parametry</span>. Najpierw wpisujesz <span class="welcome-commands">komendę</span> (np. "21" lub "pomoc"), a aplikacja może poprosić o podanie <span class="welcome-parameters">parametrów</span> do tej <span class="welcome-commands">komendy</span> (np. współrzędnych, koloru hex czy grubości pisaka).
+Interakcja z aplikacją dzieli się na <span class="welcome-commands">komendy</span> oraz <span class="welcome-parameters">parametry</span>. Najpierw wpisujesz komendę (np. "21" lub "pomoc"), a aplikacja może poprosić o podanie parametrów do tej komendy (np. współrzędnych, koloru hex czy grubości pisaka).
 
 Położenie rysowanych obiektów określasz za pomocą współrzędnych X i Y, gdzie punkt (0,0) znajduje się w lewym-górnym rogu płótna.
 
