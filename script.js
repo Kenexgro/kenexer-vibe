@@ -7,7 +7,6 @@ const context = canvas.getContext("2d");
 const inputLabel = document.querySelector('label[for="command-input"]');
 const scrollbar = document.querySelector("#history-scrollbar");
 const scrollbarThumb = document.querySelector("#history-scrollbar-thumb");
-const commandHint = document.querySelector("#command-hint");
 
 let pendingColorCommand = null;
 let isAwaitingPenWidth = false;
@@ -142,14 +141,6 @@ function normalizeCoordinate(value) {
   return Number.isFinite(coordinate) ? coordinate : null;
 }
 
-function setInputMode(mode) {
-  const isParameter = mode === "parameter";
-  input.placeholder = isParameter ? "Ustaw parametr" : "Wpisz komendę";
-  commandHint.innerHTML = isParameter
-    ? '<span class="hint-anuluj">anuluj</span> - wycofaj się'
-    : '<span class="hint-pomoc">pomoc</span> - lista komend';
-}
-
 form.addEventListener("submit", (event) => {
   event.preventDefault();
 
@@ -174,7 +165,7 @@ form.addEventListener("submit", (event) => {
 
     if (normalizedCommand === "anuluj") {
       pendingColorCommand = null;
-      setInputMode("command");
+      input.placeholder = "Wpisz komendę";
       inputLabel.textContent = "Wpisz komendę";
       addHistoryEntry(`Anulowano zmianę koloru ${colorCommand.label}.`, "output");
     } else {
@@ -196,13 +187,13 @@ form.addEventListener("submit", (event) => {
         "output",
       );
       pendingColorCommand = null;
-      setInputMode("command");
+      input.placeholder = "Wpisz komendę";
       inputLabel.textContent = "Wpisz komendę";
     }
   } else if (isAwaitingPenWidth) {
     if (normalizedCommand === "anuluj") {
       isAwaitingPenWidth = false;
-      setInputMode("command");
+      input.placeholder = "Wpisz komendę";
       inputLabel.textContent = "Wpisz komendę";
       addHistoryEntry("Anulowano zmianę grubości pisaka.", "output");
     } else {
@@ -221,7 +212,7 @@ form.addEventListener("submit", (event) => {
       penWidth = width;
       context.lineWidth = penWidth;
       isAwaitingPenWidth = false;
-      setInputMode("command");
+      input.placeholder = "Wpisz komendę";
       inputLabel.textContent = "Wpisz komendę";
       addHistoryEntry(
         `Ustawiono nową grubość pisaka: ${penWidth} px.`,
@@ -240,7 +231,7 @@ form.addEventListener("submit", (event) => {
 
     if (normalizedCommand === "anuluj") {
       pendingDrawingCommand = null;
-      setInputMode("command");
+      input.placeholder = "Wpisz komendę";
       inputLabel.textContent = "Wpisz komendę";
       const shapeName = shapeType === "rectangle"
         ? "prostokąta"
@@ -322,7 +313,7 @@ form.addEventListener("submit", (event) => {
         context.restore();
 
         pendingDrawingCommand = null;
-        setInputMode("command");
+        input.placeholder = "Wpisz komendę";
         inputLabel.textContent = "Wpisz komendę";
         if (shapeType === "rectangle") {
           addHistoryEntry(
@@ -348,7 +339,7 @@ form.addEventListener("submit", (event) => {
       } else {
         const prompt = coordinatePrompts[pendingDrawingCommand.promptIndex];
         addHistoryEntry(prompt, "output");
-        setInputMode("parameter");
+        input.placeholder = "Ustaw parametr";
         inputLabel.textContent = prompt;
       }
     }
@@ -385,7 +376,7 @@ KSZTAŁTY:
       `Podaj nowy kolor ${colorCommand.label} w formacie hex np. #1510c7.`,
       "output",
     );
-    setInputMode("parameter");
+    input.placeholder = "Ustaw parametr";
     inputLabel.textContent = colorCommand.inputLabel;
   } else if (command === "14") {
     isAwaitingPenWidth = true;
@@ -393,7 +384,7 @@ KSZTAŁTY:
       'Podaj nową grubość pisaka w pikselach np. 2 lub 1,5 (można też użyć kropki).',
       "output",
     );
-    setInputMode("parameter");
+    input.placeholder = "Ustaw parametr";
     inputLabel.textContent = "Podaj nową grubość pisaka (px)";
   } else if (command === "21" || command === "220" || command === "221" || command === "230" || command === "231" || command === "240" || command === "241") {
     const shapeType = command === "220" || command === "221"
@@ -421,7 +412,7 @@ KSZTAŁTY:
       `${coordinatePrompts[0]}.`,
       "output",
     );
-    setInputMode("parameter");
+    input.placeholder = "Ustaw parametr";
     inputLabel.textContent = coordinatePrompts[0];
   } else {
     addHistoryEntry('Nieznana komenda. Wpisz "pomoc".', "output");
@@ -510,8 +501,6 @@ Miłej zabawy!`;
 history.append(welcomeEntry);
 history.scrollTop = history.scrollHeight;
 updateScrollbar();
-
-setInputMode("command");
 
 canvasPanel.style.backgroundColor = backgroundColor;
 updateScrollbar();
