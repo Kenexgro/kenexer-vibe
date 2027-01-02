@@ -437,7 +437,7 @@ form.addEventListener("submit", (event) => {
 01 - przywróć cofniętą operację
 
 USTAWIENIA:
-10 - pokaż aktualne: kolor tła, kolor pędzla, kolor pisaka oraz grubość pisaka w pikselach
+10 - pokaż obecne ustawienia
 11 - zmień kolor tła płótna
 12 - zmień kolor pędzla
 13 - zmień kolor pisaka
