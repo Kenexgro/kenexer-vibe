@@ -5,7 +5,25 @@ Program uruchamiany z poziomu przeglądarki, który służy do rysowania za pomo
 Jest to vibe kodowany remake aplikacji Kenexer, którą wiele lat temu napisałem w Microsoft Small Basic.
 
 ## Uruchamianie
+
+### Wersja online
 Aby się pobawić, wystarczy wejść na stronę https://kenexgro.github.io/kenexer-vibe/
+
+### Wersja offline (Windows, Linux, macOS)
+Aplikację można też pobrać na komputer i uruchamiać bez dostępu do internetu. Służą do tego skrypty pobierające:
+
+- **Windows:** [download-windows.ps1](download-windows.ps1) (PowerShell)
+- **Linux/macOS:** [download-unix.sh](download-unix.sh) (Bash; wymaga `curl` lub `wget`)
+
+Instrukcja:
+1. Pobierz skrypt przeznaczony dla swojego systemu i zapisz go w wybranym folderze.
+2. Uruchom skrypt:
+   - Windows: `powershell -ExecutionPolicy Bypass -File download-windows.ps1`
+   - Linux/macOS: `chmod +x download-unix.sh && ./download-unix.sh` (ewentualnie `bash download-unix.sh`)
+3. Skrypt pobierze pliki aplikacji (`index.html`, `styles.css`, `script.js`, `README.md`, `LICENSE`) do folderu, w którym się znajduje. Przy kolejnych uruchomieniach porówna pliki z wersją na GitHubie i pobierze tylko zmienione.
+4. Otwórz plik `index.html` w przeglądarce — aplikacja zadziała offline.
+
+Internet jest potrzebny tylko podczas pobierania i aktualizacji plików przez skrypt.
 
 ## Proces tworzenia programu
 
