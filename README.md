@@ -38,7 +38,7 @@ Wyświetla listę komend dotyczących ustawień i kształtów. Wielkość liter 
 
 Wyświetla listę autorów. Wielkość liter nie ma znaczenia. Można też wpisać `autor`.
 
-### USTAWIENIA:
+### OPERACJE:
 
 #### 00 - cofnij ostatnią operację
 
@@ -47,6 +47,8 @@ Cofna ostatnią wykonaną operację — może to być narysowanie kształtu lub 
 #### 01 - przywróć cofniętą operację
 
 Przywraca operację cofniętą komendą `00`. Działa analogicznie do komendy `00`, ale w przeciwnym kierunku. Wykonanie nowej operacji po cofnięciu usuwa historię przywracania.
+
+### USTAWIENIA:
 
 #### 10 - wyświetl aktualne wartości parametrów dla komend z jedynką z przodu
 

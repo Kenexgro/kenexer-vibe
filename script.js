@@ -432,9 +432,11 @@ form.addEventListener("submit", (event) => {
     }
   } else if (normalizedCommand === "pomoc") {
     addHistoryEntry(
-      `USTAWIENIA:
+      `OPERACJE:
 00 - cofnij ostatnią operację
 01 - przywróć cofniętą operację
+
+USTAWIENIA:
 10 - pokaż aktualne: kolor tła, kolor pędzla, kolor pisaka oraz grubość pisaka w pikselach
 11 - zmień kolor tła płótna
 12 - zmień kolor pędzla
