@@ -2,7 +2,7 @@ $ErrorActionPreference = "Stop"
 
 $baseUrl = "https://raw.githubusercontent.com/Kenexgro/kenexer-vibe/main/"
 $files = @("index.html", "styles.css", "script.js", "README.md", "LICENSE")
-$scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+$scriptDir = (Get-Location).Path
 $webClient = New-Object System.Net.WebClient
 $sha256 = [System.Security.Cryptography.SHA256]::Create()
 $failed = $false

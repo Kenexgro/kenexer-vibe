@@ -10,20 +10,20 @@ Jest to vibe kodowany remake aplikacji Kenexer, którą wiele lat temu napisałe
 Aby się pobawić, wystarczy wejść na stronę https://kenexgro.github.io/kenexer-vibe/
 
 ### Wersja offline (Windows, Linux, macOS)
-Aplikację można też pobrać na komputer i uruchamiać bez dostępu do internetu. Służą do tego skrypty pobierające:
+Aplikację można też pobrać na komputer i uruchamiać bez dostępu do internetu. Wystarczy wkleić odpowiednie polecenie do Terminala — pliki zostaną pobrane **do folderu, w którym jest ustawiony Terminal**:
 
-- **Windows:** [download-windows.ps1](download-windows.ps1) (PowerShell)
-- **Linux/macOS:** [download-unix.sh](download-unix.sh) (Bash; wymaga `curl` lub `wget`)
+- **Windows (PowerShell):**
+  ```powershell
+  iwr https://raw.githubusercontent.com/Kenexgro/kenexer-vibe/main/download-windows.ps1 -UseBasicParsing | iex
+  ```
+- **Linux/macOS (Terminal):**
+  ```bash
+  curl -fsSL https://raw.githubusercontent.com/Kenexgro/kenexer-vibe/main/download-unix.sh | bash
+  ```
 
-Instrukcja:
-1. Pobierz skrypt przeznaczony dla swojego systemu i zapisz go w wybranym folderze.
-2. Uruchom skrypt:
-   - Windows: `powershell -ExecutionPolicy Bypass -File download-windows.ps1`
-   - Linux/macOS: `chmod +x download-unix.sh && ./download-unix.sh` (ewentualnie `bash download-unix.sh`)
-3. Skrypt pobierze pliki aplikacji (`index.html`, `styles.css`, `script.js`, `README.md`, `LICENSE`) do folderu, w którym się znajduje. Przy kolejnych uruchomieniach porówna pliki z wersją na GitHubie i pobierze tylko zmienione.
-4. Otwórz plik `index.html` w przeglądarce — aplikacja zadziała offline.
+Polecenie pobierze pliki aplikacji (`index.html`, `styles.css`, `script.js`, `README.md`, `LICENSE`). Przy kolejnych uruchomieniach skrypt porówna pliki z wersją na GitHubie i pobierze tylko zmienione. Skrypt Bash wymaga `curl` lub `wget`.
 
-Internet jest potrzebny tylko podczas pobierania i aktualizacji plików przez skrypt.
+Następnie otwórz plik `index.html` w przeglądarce — aplikacja zadziała offline. Internet jest potrzebny tylko podczas pobierania i aktualizacji plików.
 
 ## Proces tworzenia programu
 
