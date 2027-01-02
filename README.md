@@ -74,7 +74,7 @@ Prosi o podanie nowej grubości pisaka w pikselach i zapisuje ją w zmiennej `pe
 
 #### 21 - narysuj linię prostą
 
-Prosi kolejno o współrzędne X i Y początku oraz X i Y końca linii, a następnie rysuje linię prostą na płótnie. Współrzędne mogą być ujemne; akceptowane są liczby całkowite i ułamkowe z przecinkiem lub kropką. Linia używa aktualnego koloru pisaka (`penColor`) i aktualnej grubości pisaka (`penWidth`). Podczas podawania dowolnej współrzędnej można wpisać `anuluj`, `Anuluj` lub `ANULUJ`, aby przerwać rysowanie linii i wrócić do oczekiwania na nową komendę. Informacja o możliwości anulowania jest wyświetlana po komendzie `21` oraz po podaniu nieprawidłowej współrzędnej.
+Prosi kolejno o współrzędne X i Y początku oraz X i Y końca linii, a następnie rysuje linię prostą na płótnie. Współrzędne mogą być ujemne; akceptowane są liczby całkowite i ułamkowe z przecinkiem lub kropką. Linia używa aktualnego koloru pisaka (`penColor`) i aktualnej grubości pisaka (`penWidth`). Podczas podawania dowolnej współrzędnej można wpisać `anuluj`, `Anuluj` lub `ANULUJ`, aby przerwać rysowanie linii i wrócić do oczekiwania na nową komendę. Informacja o możliwości anulowania jest wyświetlana po podaniu nieprawidłowej współrzędnej.
 
 #### 220 - narysuj prostokąt bez wypełnienia
 
