@@ -166,29 +166,6 @@ input {
   color: #c8a573;
 }
 
-.input-area {
-  display: flex;
-  flex: none;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.command-hint {
-  border-top: 1px solid #2a2a2a;
-  padding-top: 8px;
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 1.5;
-}
-
-.hint-pomoc {
-  color: #9e5ec8;
-}
-
-.hint-anuluj {
-  color: #c8a573;
-}
-
 .command-form {
   display: flex;
   flex: none;
@@ -253,9 +230,5 @@ input {
   .terminal-history,
   #command-input {
     font-size: 12px;
-  }
-
-  .command-hint {
-    font-size: 11px;
   }
 }
