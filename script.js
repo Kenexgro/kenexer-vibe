@@ -17,6 +17,12 @@ let penColor = "#000000";
 let penWidth = 5;
 let scrollDrag = null;
 
+const HISTORY_LIMIT = 69;
+const operations = [];
+let cursor = 0;
+let baseState = null;
+let resizeReplayTimer = null;
+
 const lineCoordinatePrompts = [
   "Podaj współrzędną X początku linii",
   "Podaj współrzędną Y początku linii",
@@ -50,25 +56,18 @@ const triangleCoordinatePrompts = [
 const colorCommands = {
   "11": {
     label: "tła",
+    opType: "backgroundColor",
     inputLabel: "Wpisz kolor tła",
-    setColor(color) {
-      backgroundColor = color;
-      canvasPanel.style.backgroundColor = color;
-    },
   },
   "12": {
     label: "pędzla",
+    opType: "brushColor",
     inputLabel: "Wpisz kolor pędzla",
-    setColor(color) {
-      brushColor = color;
-    },
   },
   "13": {
     label: "pisaka",
+    opType: "penColor",
     inputLabel: "Wpisz kolor pisaka",
-    setColor(color) {
-      penColor = color;
-    },
   },
 };
 
@@ -141,6 +140,135 @@ function normalizeCoordinate(value) {
   return Number.isFinite(coordinate) ? coordinate : null;
 }
 
+function drawShape(op) {
+  const [x1, y1, x2, y2, x3, y3] = op.coords;
+  context.save();
+  context.lineWidth = op.penWidth;
+  context.beginPath();
+  context.fillStyle = op.brushColor;
+  context.strokeStyle = op.penColor;
+
+  if (op.type === "rectangle") {
+    context.rect(x1, y1, x2 - x1, y2 - y1);
+    if (op.fill) context.fill();
+    context.stroke();
+  } else if (op.type === "ellipse") {
+    context.ellipse(x1, y1, Math.abs(x2), Math.abs(y2), 0, 0, 2 * Math.PI);
+    if (op.fill) context.fill();
+    context.stroke();
+  } else if (op.type === "triangle") {
+    context.moveTo(x1, y1);
+    context.lineTo(x2, y2);
+    context.lineTo(x3, y3);
+    context.closePath();
+    if (op.fill) context.fill();
+    context.stroke();
+  } else {
+    context.moveTo(x1, y1);
+    context.lineTo(x2, y2);
+    context.stroke();
+  }
+
+  context.restore();
+}
+
+function applyOperation(op) {
+  if (op.type === "backgroundColor") {
+    backgroundColor = op.value;
+    canvasPanel.style.backgroundColor = op.value;
+  } else if (op.type === "brushColor") {
+    brushColor = op.value;
+  } else if (op.type === "penColor") {
+    penColor = op.value;
+  } else if (op.type === "penWidth") {
+    penWidth = op.value;
+    context.lineWidth = penWidth;
+  } else {
+    drawShape(op);
+  }
+}
+
+function captureBase() {
+  baseState = {
+    backgroundColor,
+    brushColor,
+    penColor,
+    penWidth,
+    imageData: context.getImageData(0, 0, canvas.width, canvas.height),
+  };
+}
+
+function restoreBase() {
+  if (baseState) {
+    backgroundColor = baseState.backgroundColor;
+    brushColor = baseState.brushColor;
+    penColor = baseState.penColor;
+    penWidth = baseState.penWidth;
+    context.putImageData(baseState.imageData, 0, 0);
+  } else {
+    backgroundColor = "#cfcfcf";
+    brushColor = "#494949";
+    penColor = "#000000";
+    penWidth = 5;
+    context.save();
+    context.setTransform(1, 0, 0, 1, 0, 0);
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    context.restore();
+  }
+  canvasPanel.style.backgroundColor = backgroundColor;
+  context.lineWidth = penWidth;
+}
+
+function replay() {
+  restoreBase();
+  for (let i = 0; i < cursor; i += 1) {
+    applyOperation(operations[i]);
+  }
+}
+
+function recordOperation(op) {
+  operations.length = cursor;
+  if (operations.length >= HISTORY_LIMIT) {
+    captureBase();
+    operations.length = 0;
+    cursor = 0;
+  }
+  operations.push(op);
+  cursor += 1;
+  applyOperation(op);
+}
+
+function describeOperation(op) {
+  if (op.type === "backgroundColor") return `zmiana koloru tła na ${op.value}`;
+  if (op.type === "brushColor") return `zmiana koloru pędzla na ${op.value}`;
+  if (op.type === "penColor") return `zmiana koloru pisaka na ${op.value}`;
+  if (op.type === "penWidth") return `zmiana grubości pisaka na ${op.value} px`;
+  const [x1, y1, x2, y2, x3, y3] = op.coords;
+  if (op.type === "rectangle") return `prostokąt od (${x1}, ${y1}) do (${x2}, ${y2})`;
+  if (op.type === "ellipse") {
+    return `elipsa o środku (${x1}, ${y1}) i promieniach (${Math.abs(x2)}, ${Math.abs(y2)})`;
+  }
+  if (op.type === "triangle") {
+    return `trójkąt o wierzchołkach (${x1}, ${y1}), (${x2}, ${y2}), (${x3}, ${y3})`;
+  }
+  return `linia z (${x1}, ${y1}) do (${x2}, ${y2})`;
+}
+
+function undo() {
+  if (cursor === 0) return null;
+  cursor -= 1;
+  replay();
+  return operations[cursor];
+}
+
+function redo() {
+  if (cursor >= operations.length) return null;
+  const op = operations[cursor];
+  cursor += 1;
+  replay();
+  return op;
+}
+
 form.addEventListener("submit", (event) => {
   event.preventDefault();
 
@@ -181,7 +309,7 @@ form.addEventListener("submit", (event) => {
         return;
       }
 
-      colorCommand.setColor(color);
+      recordOperation({ type: colorCommand.opType, value: color });
       addHistoryEntry(
         `Ustawiono nowy kolor ${colorCommand.label}: ${color}.`,
         "output",
@@ -209,8 +337,7 @@ form.addEventListener("submit", (event) => {
         return;
       }
 
-      penWidth = width;
-      context.lineWidth = penWidth;
+      recordOperation({ type: "penWidth", value: width });
       isAwaitingPenWidth = false;
       input.placeholder = "Wpisz komendę";
       inputLabel.textContent = "Wpisz komendę";
@@ -262,55 +389,15 @@ form.addEventListener("submit", (event) => {
 
       if (pendingDrawingCommand.promptIndex === coordinatePrompts.length) {
         const coords = [...pendingDrawingCommand.coordinates];
-        const fill = pendingDrawingCommand.fill;
 
-        context.save();
-        context.lineWidth = penWidth;
-        context.beginPath();
-
-        if (shapeType === "rectangle") {
-          const [startX, startY, endX, endY] = coords;
-          context.fillStyle = brushColor;
-          context.strokeStyle = penColor;
-          context.rect(startX, startY, endX - startX, endY - startY);
-          if (fill) {
-            context.fill();
-          }
-          context.stroke();
-        } else if (shapeType === "ellipse") {
-          const [startX, startY, endX, endY] = coords;
-          const centerX = startX;
-          const centerY = startY;
-          const radiusX = Math.abs(endX);
-          const radiusY = Math.abs(endY);
-          context.fillStyle = brushColor;
-          context.strokeStyle = penColor;
-          context.ellipse(centerX, centerY, radiusX, radiusY, 0, 0, 2 * Math.PI);
-          if (fill) {
-            context.fill();
-          }
-          context.stroke();
-        } else if (shapeType === "triangle") {
-          const [x1, y1, x2, y2, x3, y3] = coords;
-          context.fillStyle = brushColor;
-          context.strokeStyle = penColor;
-          context.moveTo(x1, y1);
-          context.lineTo(x2, y2);
-          context.lineTo(x3, y3);
-          context.closePath();
-          if (fill) {
-            context.fill();
-          }
-          context.stroke();
-        } else {
-          const [startX, startY, endX, endY] = coords;
-          context.strokeStyle = penColor;
-          context.moveTo(startX, startY);
-          context.lineTo(endX, endY);
-          context.stroke();
-        }
-
-        context.restore();
+        recordOperation({
+          type: shapeType,
+          coords,
+          fill: pendingDrawingCommand.fill,
+          brushColor,
+          penColor,
+          penWidth,
+        });
 
         pendingDrawingCommand = null;
         input.placeholder = "Wpisz komendę";
@@ -346,6 +433,8 @@ form.addEventListener("submit", (event) => {
   } else if (normalizedCommand === "pomoc") {
     addHistoryEntry(
       `USTAWIENIA:
+00 - cofnij ostatnią operację
+01 - przywróć cofniętą operację
 10 - pokaż aktualne: kolor tła, kolor pędzla, kolor pisaka oraz grubość pisaka w pikselach
 11 - zmień kolor tła płótna
 12 - zmień kolor pędzla
@@ -364,6 +453,18 @@ KSZTAŁTY:
     );
   } else if (normalizedCommand === "autor" || normalizedCommand === "autorzy") {
     addHistoryEntry("Autorzy:\nMistral 5 Nano\nKenex", "output");
+  } else if (command === "00") {
+    const op = undo();
+    addHistoryEntry(
+      op ? `Cofnięto: ${describeOperation(op)}.` : "Brak operacji do cofnięcia.",
+      "output",
+    );
+  } else if (command === "01") {
+    const op = redo();
+    addHistoryEntry(
+      op ? `Przywrócono: ${describeOperation(op)}.` : "Brak operacji do przywrócenia.",
+      "output",
+    );
   } else if (command === "10") {
     addHistoryEntry(
       `Ustawione zmienne:\nKolor tła: ${backgroundColor}\nKolor pędzla: ${brushColor}\nKolor pisaka: ${penColor}\nGrubość pisaka: ${penWidth} px`,
@@ -430,6 +531,8 @@ function resizeCanvas() {
   canvas.height = Math.round(bounds.height * pixelRatio);
   context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
   context.lineWidth = penWidth;
+  clearTimeout(resizeReplayTimer);
+  resizeReplayTimer = setTimeout(replay, 150);
 }
 
 history.addEventListener("scroll", updateScrollbar);

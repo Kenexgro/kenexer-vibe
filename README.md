@@ -40,6 +40,14 @@ Wyświetla listę autorów. Wielkość liter nie ma znaczenia. Można też wpisa
 
 ### USTAWIENIA:
 
+#### 00 - cofnij ostatnią operację
+
+Cofna ostatnią wykonaną operację — może to być narysowanie kształtu lub zmiana ustawienia (kolor tła, pędzla lub pisaka, grubość pisaka). Historia sięga maksymalnie 69 kroków wstecz; gdy limit zostanie przekroczony, najstarsze kroki są scalane w punkt odniesienia. Wpisanie `00`, gdy nie ma nic do cofnięcia, wyświetla stosowny komunikat.
+
+#### 01 - przywróć cofniętą operację
+
+Przywraca operację cofniętą komendą `00`. Działa analogicznie do komendy `00`, ale w przeciwnym kierunku. Wykonanie nowej operacji po cofnięciu usuwa historię przywracania.
+
 #### 10 - wyświetl aktualne wartości parametrów dla komend z jedynką z przodu
 
 Pozwala sprawdzić aktualne: kolor tła, kolor pędzla, kolor pisaka oraz grubość pisaka w pikselach.
